@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     min-height: 100vh;
@@ -22,26 +23,27 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 44px;
+    gap: 56px;
   }
   a { color: #8B2B1E; }
   a:hover { color: #5E1C13; }
   .marker { font-family: 'Permanent Marker', cursive; font-weight: 400; }
 
-
-  .letter {
+  /* paper sheets */
+  .paper {
     position: relative;
     width: 100%;
     max-width: 680px;
     background: #FFFDF7;
     padding: 52px 48px 44px;
-    transform: rotate(0.6deg);
     box-shadow: 0 2px 0 #A88F66;
     display: flex;
     flex-direction: column;
     gap: 18px;
   }
-  .letter p { margin: 0; }
+  .paper p { margin: 0; }
+  .letter { transform: rotate(0.6deg); }
+  .join { transform: rotate(-0.5deg); }
   .tape {
     position: absolute;
     top: -14px;
@@ -54,29 +56,246 @@
   .signature { font-size: 22px; transform: rotate(-2deg); transform-origin: left; }
   .tag { color: #8B2B1E; }
 
+  h2 { margin: 0; font-size: clamp(30px, 5vw, 42px); line-height: 1.1; color: #8B2B1E; }
+
+  .button {
+    align-self: flex-start;
+    display: inline-block;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 20px;
+    text-decoration: none;
+    color: #FFFDF7;
+    background: #8B2B1E;
+    border: 3px solid #2B2118;
+    border-radius: 6px;
+    padding: 10px 22px;
+    transform: rotate(-1deg);
+    cursor: pointer;
+  }
+  .button:hover { background: #5E1C13; color: #FFFDF7; }
+
+  /* form */
+  form { display: flex; flex-direction: column; gap: 18px; }
+  label { display: flex; flex-direction: column; gap: 4px; }
+  .hint { font-size: 14px; color: #6B5E4E; }
+  input[type=text], input[type=email], textarea {
+    font: inherit;
+    font-size: 17px;
+    color: #2B2118;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #2B2118;
+    padding: 6px 2px;
+    border-radius: 0;
+  }
+  textarea { border: 2px solid #2B2118; padding: 8px; min-height: 90px; resize: vertical; }
+  input:focus, textarea:focus { outline: 3px solid #E0B65A; outline-offset: 2px; }
+  input[type=file] { font: inherit; font-size: 15px; }
+  .check { flex-direction: row; align-items: flex-start; gap: 10px; font-size: 16px; }
+  .check input { width: 20px; height: 20px; margin-top: 4px; flex: none; accent-color: #8B2B1E; }
+  .rules { margin: 0; padding-left: 22px; }
+  .notice {
+    border: 2px dashed #2B2118;
+    padding: 14px 16px;
+    font-size: 16px;
+  }
+  .notice.ok { border-color: #3F6B2E; color: #2E5221; }
+  .notice.err { border-color: #8B2B1E; color: #8B2B1E; }
+  .honey { position: absolute; left: -9999px; }
+
+  /* wall */
+  .wall { width: 100%; max-width: 1080px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+  .wall > p { margin: 0; max-width: 560px; }
+  .grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 36px 28px;
+    padding-top: 12px;
+  }
+  .polaroid {
+    margin: 0;
+    background: #FFFDF7;
+    padding: 12px 12px 16px;
+    box-shadow: 0 2px 0 #A88F66;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+  }
+  .polaroid:nth-child(3n+1) { transform: rotate(-1.6deg); }
+  .polaroid:nth-child(3n+2) { transform: rotate(1.2deg); }
+  .polaroid:nth-child(3n) { transform: rotate(-0.4deg); }
+  .polaroid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #E6DCC8; display: block; }
+  .polaroid .pname { font-family: 'Permanent Marker', cursive; font-size: 20px; line-height: 1.2; }
+  .polaroid .by { font-size: 14px; color: #6B5E4E; line-height: 1.4; }
+  .polaroid .why { font-size: 14px; line-height: 1.5; }
+  .empty {
+    grid-column: 1 / -1;
+    justify-self: center;
+    max-width: 420px;
+    background: #FFFDF7;
+    padding: 24px;
+    transform: rotate(-1deg);
+    box-shadow: 0 2px 0 #A88F66;
+  }
+
   footer { margin: 0; font-size: 18px; text-align: center; }
 
   @media (max-width: 560px) {
-    body { padding: 32px 14px 32px; gap: 32px; }
-    .letter { padding: 40px 24px 32px; }
+    body { padding: 32px 14px 32px; gap: 40px; }
+    .paper { padding: 40px 24px 32px; }
   }
 </style>
 </head>
 <body>
 
-
-<main class="letter">
+<main class="paper letter">
   <div class="tape left" aria-hidden="true"></div>
   <div class="tape right" aria-hidden="true"></div>
   <p>Hello.</p>
   <p>I'm a potato farmer, like my father and grandfather before me. We worked the same land for generations. This year we lost it to a data center.</p>
   <p>I didn't know what to do with the anger. One evening I carved a face into a potato. It looked terrible. I laughed for the first time in a while.</p>
-  <p>So here's my idea. Find a potato. Give it a face. Carve it carefully, or just use a marker or paint. Take a picture wherever it sits and share it with <strong class="tag">#PotatoesAgainstAI</strong>.</p>
+  <p>So here's my idea. Find a potato. Carve it a face. Take a picture wherever it sits and send it to me. I look at every single one, and once I've approved yours, it goes up on the wall.</p>
   <p>It doesn't have to look good. Mine don't.</p>
   <p class="marker signature">— a farmer</p>
+  <a class="button" href="#join">Join Potatoes →</a>
 </main>
 
+<section class="paper join" id="join" aria-labelledby="join-title">
+  <div class="tape left" aria-hidden="true"></div>
+  <h2 class="marker" id="join-title">Join Potatoes</h2>
+  <p>To join, you need one thing: a potato you carved yourself.</p>
+  <ul class="rules">
+    <li>Carve a face (or anything) into a real potato. Go slow and cut away from your fingers.</li>
+    <li>Take a photo of it. Messy kitchen counter is fine.</li>
+    <li>Send it below. Every request is approved by hand, so it can take a few days.</li>
+  </ul>
+
+  <p class="notice ok" id="thanks" hidden>Got it. Your potato is in the pile. I'll look at it soon, and if it's a real carved potato it goes on the wall.</p>
+
+  <form id="join-form" action="https://formsubmit.co/YOUR_EMAIL_HERE" method="POST" enctype="multipart/form-data">
+    <input type="hidden" name="_subject" value="New Potatoes Against AI join request">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" id="next-url" value="">
+    <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <label>Your name or nickname
+      <input type="text" name="name" required maxlength="60" autocomplete="nickname">
+    </label>
+    <label>Your email
+      <input type="email" name="email" required autocomplete="email">
+      <span class="hint">Only so I can tell you when your potato goes up. Never shown on the site.</span>
+    </label>
+    <label>Your potato's name
+      <input type="text" name="potato_name" maxlength="60" placeholder="e.g. Sad Gerald">
+    </label>
+    <label>Where you're from
+      <input type="text" name="from" maxlength="60" placeholder="town or country, optional">
+    </label>
+    <label>Photo of your carved potato
+      <input type="file" name="attachment" id="photo" accept="image/*" required>
+      <span class="hint">JPG or PNG, under 10 MB.</span>
+    </label>
+    <label>Why did you join?
+      <textarea name="why" maxlength="400" placeholder="optional"></textarea>
+    </label>
+    <label class="check">
+      <input type="checkbox" name="carved_myself" value="yes" required>
+      <span>I carved this potato myself, by hand. No AI.</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" name="ok_to_show" value="yes" required>
+      <span>If approved, you can show my photo, name, potato's name and town on this website.</span>
+    </label>
+
+    <p class="notice err" id="form-error" hidden></p>
+    <button class="button" type="submit">Send my potato</button>
+  </form>
+</section>
+
+<section class="wall" id="wall" aria-labelledby="wall-title">
+  <h2 class="marker" id="wall-title">The Potato Wall</h2>
+  <p>Every potato here was carved by a real person and approved by hand.</p>
+  <div class="grid" id="grid">
+    <p class="empty" id="empty">No potatoes on the wall yet. Be the first one up. <a href="#join">Join Potatoes</a></p>
+  </div>
+</section>
+
 <footer class="marker">Made by humans. Imperfect on purpose.</footer>
+
+<script>
+  // After FormSubmit accepts a request it sends people back here with ?joined=1
+  (function () {
+    var next = document.getElementById('next-url');
+    next.value = location.origin + location.pathname + '?joined=1#join';
+
+    if (new URLSearchParams(location.search).get('joined') === '1') {
+      document.getElementById('thanks').hidden = false;
+    }
+
+    var form = document.getElementById('join-form');
+    var photo = document.getElementById('photo');
+    var error = document.getElementById('form-error');
+    form.addEventListener('submit', function (e) {
+      error.hidden = true;
+      var file = photo.files && photo.files[0];
+      if (file && file.size > 10 * 1024 * 1024) {
+        e.preventDefault();
+        error.textContent = 'That photo is over 10 MB. Try a smaller one.';
+        error.hidden = false;
+      } else if (file && file.type && file.type.indexOf('image/') !== 0) {
+        e.preventDefault();
+        error.textContent = 'That doesn\'t look like a photo. Send a JPG or PNG of your potato.';
+        error.hidden = false;
+      }
+    });
+  })();
+
+  // The wall: only potatoes listed in potatoes.json (the approved ones) are shown
+  (function () {
+    var grid = document.getElementById('grid');
+    var empty = document.getElementById('empty');
+    fetch('potatoes.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (list) {
+        if (!Array.isArray(list) || list.length === 0) return;
+        empty.remove();
+        list.forEach(function (p) {
+          if (!p || !p.image) return;
+          var fig = document.createElement('figure');
+          fig.className = 'polaroid';
+
+          var img = document.createElement('img');
+          img.src = p.image;
+          img.loading = 'lazy';
+          img.alt = 'Carved potato' + (p.potato_name ? ' named ' + p.potato_name : '') + (p.name ? ' by ' + p.name : '');
+          fig.appendChild(img);
+
+          var cap = document.createElement('figcaption');
+          if (p.potato_name) {
+            var n = document.createElement('div');
+            n.className = 'pname';
+            n.textContent = p.potato_name;
+            cap.appendChild(n);
+          }
+          var by = document.createElement('div');
+          by.className = 'by';
+          by.textContent = 'by ' + (p.name || 'someone') + (p.from ? ', ' + p.from : '');
+          cap.appendChild(by);
+          if (p.why) {
+            var w = document.createElement('div');
+            w.className = 'why';
+            w.textContent = '“' + p.why + '”';
+            cap.appendChild(w);
+          }
+          fig.appendChild(cap);
+          grid.appendChild(fig);
+        });
+      })
+      .catch(function () { /* keep the empty note */ });
+  })();
+</script>
 
 </body>
 </html>
