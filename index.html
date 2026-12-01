@@ -19,11 +19,34 @@
     font-family: 'Special Elite', 'Courier New', monospace;
     font-size: 18px;
     line-height: 1.7;
+  }
+  .page {
     padding: 56px 20px 48px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 40px;
+  }
+  .column {
+    width: 100%;
+    max-width: 680px;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 56px;
+  }
+  .rail { display: none; }
+
+  /* wide screens: potatoes taped down the left and right */
+  @media (min-width: 1200px) {
+    .page { grid-template-columns: minmax(0, 1fr) minmax(0, 680px) minmax(0, 1fr); align-items: start; }
+    .rail { display: flex; flex-direction: column; gap: 56px; width: 100%; padding-top: 24px; }
+    .rail.left { align-items: flex-end; padding-right: clamp(16px, 4vw, 96px); }
+    .rail.right { align-items: flex-start; padding-left: clamp(16px, 4vw, 96px); padding-top: 120px; }
+    .rail .polaroid { width: clamp(200px, 15vw, 290px); }
+    .rail .polaroid:nth-child(2) { margin-inline: 0 clamp(20px, 5vw, 120px); }
+    .rail.right .polaroid:nth-child(2) { margin-inline: clamp(20px, 5vw, 120px) 0; }
+    .wall { display: none !important; }
   }
   a { color: #8B2B1E; }
   a:hover { color: #5E1C13; }
@@ -114,6 +137,7 @@
     padding-top: 12px;
   }
   .polaroid {
+    position: relative;
     margin: 0;
     background: #FFFDF7;
     padding: 12px 12px 16px;
@@ -127,6 +151,7 @@
   .polaroid:nth-child(3n+2) { transform: rotate(1.2deg); }
   .polaroid:nth-child(3n) { transform: rotate(-0.4deg); }
   .polaroid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #E6DCC8; display: block; }
+  .polaroid .tape { top: -12px; left: 50%; width: 84px; height: 26px; margin-left: -42px; transform: rotate(-4deg); }
   .polaroid .pname { font-family: 'Permanent Marker', cursive; font-size: 20px; line-height: 1.2; }
   .polaroid .by { font-size: 14px; color: #6B5E4E; line-height: 1.4; }
   .polaroid .why { font-size: 14px; line-height: 1.5; }
@@ -143,12 +168,16 @@
   footer { margin: 0; font-size: 18px; text-align: center; }
 
   @media (max-width: 560px) {
-    body { padding: 32px 14px 32px; gap: 40px; }
+    .page { padding: 32px 14px 32px; }
+    .column { gap: 40px; }
     .paper { padding: 40px 24px 32px; }
   }
 </style>
 </head>
 <body>
+<div class="page">
+<aside class="rail left" id="rail-left" aria-label="Potatoes from the wall"></aside>
+<div class="column">
 
 <main class="paper letter">
   <div class="tape left" aria-hidden="true"></div>
@@ -223,6 +252,9 @@
 </section>
 
 <footer class="marker">Made by humans. Imperfect on purpose.</footer>
+</div>
+<aside class="rail right" id="rail-right" aria-label="More potatoes from the wall"></aside>
+</div>
 
 <script>
   // After FormSubmit accepts a request it sends people back here with ?joined=1
@@ -256,41 +288,57 @@
   (function () {
     var grid = document.getElementById('grid');
     var empty = document.getElementById('empty');
+    function makePolaroid(p) {
+      var fig = document.createElement('figure');
+      fig.className = 'polaroid';
+
+      var tape = document.createElement('div');
+      tape.className = 'tape';
+      fig.appendChild(tape);
+
+      var img = document.createElement('img');
+      img.src = p.image;
+      img.loading = 'lazy';
+      img.alt = 'Carved potato' + (p.potato_name ? ' named ' + p.potato_name : '') + (p.name ? ' by ' + p.name : '');
+      fig.appendChild(img);
+
+      var cap = document.createElement('figcaption');
+      if (p.potato_name) {
+        var n = document.createElement('div');
+        n.className = 'pname';
+        n.textContent = p.potato_name;
+        cap.appendChild(n);
+      }
+      if (p.name || p.from) {
+        var by = document.createElement('div');
+        by.className = 'by';
+        by.textContent = (p.name ? 'by ' + p.name : '') + (p.name && p.from ? ', ' : '') + (p.from || '');
+        cap.appendChild(by);
+      }
+      if (p.why) {
+        var w = document.createElement('div');
+        w.className = 'why';
+        w.textContent = '“' + p.why + '”';
+        cap.appendChild(w);
+      }
+      fig.appendChild(cap);
+      return fig;
+    }
+
     fetch('potatoes.json', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(function (list) {
         if (!Array.isArray(list) || list.length === 0) return;
         empty.remove();
-        list.forEach(function (p) {
+        var rails = [document.getElementById('rail-left'), document.getElementById('rail-right')];
+        list.forEach(function (p, i) {
           if (!p || !p.image) return;
-          var fig = document.createElement('figure');
-          fig.className = 'polaroid';
-
-          var img = document.createElement('img');
-          img.src = p.image;
-          img.loading = 'lazy';
-          img.alt = 'Carved potato' + (p.potato_name ? ' named ' + p.potato_name : '') + (p.name ? ' by ' + p.name : '');
-          fig.appendChild(img);
-
-          var cap = document.createElement('figcaption');
-          if (p.potato_name) {
-            var n = document.createElement('div');
-            n.className = 'pname';
-            n.textContent = p.potato_name;
-            cap.appendChild(n);
-          }
-          var by = document.createElement('div');
-          by.className = 'by';
-          by.textContent = 'by ' + (p.name || 'someone') + (p.from ? ', ' + p.from : '');
-          cap.appendChild(by);
-          if (p.why) {
-            var w = document.createElement('div');
-            w.className = 'why';
-            w.textContent = '“' + p.why + '”';
-            cap.appendChild(w);
-          }
-          fig.appendChild(cap);
-          grid.appendChild(fig);
+          var card = makePolaroid(p);
+          grid.appendChild(card);
+          var copy = makePolaroid(p);
+          copy.querySelector('img').alt = '';
+          copy.setAttribute('aria-hidden', 'true');
+          rails[i % 2].appendChild(copy);
         });
       })
       .catch(function () { /* keep the empty note */ });

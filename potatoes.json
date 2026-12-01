@@ -1,1 +1,8 @@
-[]
+[
+  { "image": "potatoes/weeping-walter.jpg", "potato_name": "Weeping Walter" },
+  { "image": "potatoes/grumpy-gus.jpg", "potato_name": "Grumpy Gus" },
+  { "image": "potatoes/candy-cane-carl.jpg", "potato_name": "Candy Cane Carl" },
+  { "image": "potatoes/holey-harold.jpg", "potato_name": "Holey Harold" },
+  { "image": "potatoes/blushing-betty.jpg", "potato_name": "Blushing Betty" },
+  { "image": "potatoes/screaming-sam.jpg", "potato_name": "Screaming Sam" }
+]
