@@ -28,24 +28,6 @@
   a:hover { color: #5E1C13; }
   .marker { font-family: 'Permanent Marker', cursive; font-weight: 400; }
 
-  .sign {
-    width: 100%;
-    max-width: 720px;
-    background: #F7F3EA;
-    border: 4px solid #2B2118;
-    border-radius: 6px;
-    padding: 24px 28px;
-    transform: rotate(-1.2deg);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 16px 24px;
-    text-align: center;
-  }
-  .sign svg { width: 92px; height: auto; transform: rotate(8deg); }
-  .sign h1 { margin: 0; font-size: clamp(36px, 6vw, 58px); line-height: 1.05; color: #8B2B1E; }
-  .sign p { margin: 0; font-size: 18px; }
 
   .letter {
     position: relative;
@@ -82,21 +64,6 @@
 </head>
 <body>
 
-<header class="sign">
-  <svg viewBox="0 0 200 170" role="img" aria-label="A potato with a crooked carved face">
-    <path d="M34 86 C24 46 62 20 104 22 C146 16 184 42 178 84 C186 124 150 152 102 148 C58 156 22 130 34 86 Z" fill="#C9A46A" stroke="#2B2118" stroke-width="5" stroke-linejoin="round"/>
-    <ellipse cx="62" cy="56" rx="4" ry="3" fill="#8E6B3A"/>
-    <ellipse cx="154" cy="112" rx="5" ry="3" fill="#8E6B3A"/>
-    <ellipse cx="78" cy="72" rx="13" ry="11" fill="#2B2118"/>
-    <ellipse cx="132" cy="66" rx="6" ry="9" fill="#2B2118"/>
-    <path d="M104 80 L98 100 L110 101" fill="none" stroke="#2B2118" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M70 126 Q88 112 104 120 Q120 128 138 114" fill="none" stroke="#2B2118" stroke-width="6" stroke-linecap="round"/>
-  </svg>
-  <div>
-    <h1 class="marker">POTATOES AGAINST AI</h1>
-    <p class="marker">hand made by a farmer · day one</p>
-  </div>
-</header>
 
 <main class="letter">
   <div class="tape left" aria-hidden="true"></div>
