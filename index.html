@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potatoes Against AI</title>
+<meta name="description" content="A farmer lost his land to a data center. His answer: carve a face into a potato. Made by humans. Imperfect on purpose.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #CDB48A;
+    color: #2B2118;
+    font-family: 'Special Elite', 'Courier New', monospace;
+    font-size: 18px;
+    line-height: 1.7;
+    padding: 56px 20px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 44px;
+  }
+  a { color: #8B2B1E; }
+  a:hover { color: #5E1C13; }
+  .marker { font-family: 'Permanent Marker', cursive; font-weight: 400; }
+
+  .sign {
+    width: 100%;
+    max-width: 720px;
+    background: #F7F3EA;
+    border: 4px solid #2B2118;
+    border-radius: 6px;
+    padding: 24px 28px;
+    transform: rotate(-1.2deg);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px 24px;
+    text-align: center;
+  }
+  .sign svg { width: 92px; height: auto; transform: rotate(8deg); }
+  .sign h1 { margin: 0; font-size: clamp(36px, 6vw, 58px); line-height: 1.05; color: #8B2B1E; }
+  .sign p { margin: 0; font-size: 18px; }
+
+  .letter {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    background: #FFFDF7;
+    padding: 52px 48px 44px;
+    transform: rotate(0.6deg);
+    box-shadow: 0 2px 0 #A88F66;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .letter p { margin: 0; }
+  .tape {
+    position: absolute;
+    top: -14px;
+    height: 30px;
+    background: #EFE4C8;
+    opacity: 0.9;
+  }
+  .tape.left { left: 40px; width: 110px; transform: rotate(-5deg); }
+  .tape.right { right: 44px; width: 96px; transform: rotate(6deg); }
+  .signature { font-size: 22px; transform: rotate(-2deg); transform-origin: left; }
+  .tag { color: #8B2B1E; }
+
+  footer { margin: 0; font-size: 18px; text-align: center; }
+
+  @media (max-width: 560px) {
+    body { padding: 32px 14px 32px; gap: 32px; }
+    .letter { padding: 40px 24px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="sign">
+  <svg viewBox="0 0 200 170" role="img" aria-label="A potato with a crooked carved face">
+    <path d="M34 86 C24 46 62 20 104 22 C146 16 184 42 178 84 C186 124 150 152 102 148 C58 156 22 130 34 86 Z" fill="#C9A46A" stroke="#2B2118" stroke-width="5" stroke-linejoin="round"/>
+    <ellipse cx="62" cy="56" rx="4" ry="3" fill="#8E6B3A"/>
+    <ellipse cx="154" cy="112" rx="5" ry="3" fill="#8E6B3A"/>
+    <ellipse cx="78" cy="72" rx="13" ry="11" fill="#2B2118"/>
+    <ellipse cx="132" cy="66" rx="6" ry="9" fill="#2B2118"/>
+    <path d="M104 80 L98 100 L110 101" fill="none" stroke="#2B2118" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M70 126 Q88 112 104 120 Q120 128 138 114" fill="none" stroke="#2B2118" stroke-width="6" stroke-linecap="round"/>
+  </svg>
+  <div>
+    <h1 class="marker">POTATOES AGAINST AI</h1>
+    <p class="marker">hand made by a farmer · day one</p>
+  </div>
+</header>
+
+<main class="letter">
+  <div class="tape left" aria-hidden="true"></div>
+  <div class="tape right" aria-hidden="true"></div>
+  <p>Hello.</p>
+  <p>I'm a potato farmer, like my father and grandfather before me. We worked the same land for generations. This year we lost it to a data center.</p>
+  <p>I didn't know what to do with the anger. One evening I carved a face into a potato. It looked terrible. I laughed for the first time in a while.</p>
+  <p>So here's my idea. Find a potato. Give it a face. Carve it carefully, or just use a marker or paint. Take a picture wherever it sits and share it with <strong class="tag">#PotatoesAgainstAI</strong>.</p>
+  <p>It doesn't have to look good. Mine don't.</p>
+  <p class="marker signature">— a farmer</p>
+</main>
+
+<footer class="marker">Made by humans. Imperfect on purpose.</footer>
+
+</body>
+</html>
